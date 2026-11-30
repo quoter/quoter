@@ -129,11 +129,14 @@ describe("wiping", () => {
     expect(getGuildSettings("guild")?.maxQuotes).toBe(10);
   });
 
-  test("does not reuse wiped quote numbers", () => {
+  test("restarts quote numbering at 1", () => {
     createQuote("guild", { text: "one" }, 100);
+    createQuote("guild", { text: "two" }, 100);
+    createQuote("other", { text: "kept" }, 100);
     wipeGuildQuotes("guild");
 
-    expect(createQuote("guild", { text: "two" }, 100).quoteNumber).toBe(2);
+    expect(createQuote("guild", { text: "new" }, 100).quoteNumber).toBe(1);
+    expect(createQuote("other", { text: "next" }, 100).quoteNumber).toBe(2);
   });
 
   test("returns 0 for a guild without quotes", () => {

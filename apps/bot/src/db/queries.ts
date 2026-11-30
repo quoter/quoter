@@ -230,15 +230,23 @@ export function deleteQuote(guildId: string, quoteNumber: number): boolean {
 }
 
 /**
- * Deletes every quote in a guild. Guild settings, including the next quote
- * number, are kept, so wiped quote numbers are never reused.
+ * Deletes every quote in a guild and restarts its quote numbering at 1. Other
+ * guild settings, like the quote limit, are kept.
  */
 export function wipeGuildQuotes(guildId: string): number {
-  return getDatabase()
-    .delete(quotes)
-    .where(eq(quotes.guildId, guildId))
-    .returning({ quoteNumber: quotes.quoteNumber })
-    .all().length;
+  return getDatabase().transaction(() => {
+    const deleted = getDatabase()
+      .delete(quotes)
+      .where(eq(quotes.guildId, guildId))
+      .returning({ quoteNumber: quotes.quoteNumber })
+      .all().length;
+    getDatabase()
+      .update(guilds)
+      .set({ nextQuoteNumber: 1 })
+      .where(eq(guilds.guildId, guildId))
+      .run();
+    return deleted;
+  });
 }
 
 export function countAllQuotes(): number {
