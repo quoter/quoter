@@ -229,6 +229,18 @@ export function deleteQuote(guildId: string, quoteNumber: number): boolean {
   );
 }
 
+/**
+ * Deletes every quote in a guild. Guild settings, including the next quote
+ * number, are kept, so wiped quote numbers are never reused.
+ */
+export function wipeGuildQuotes(guildId: string): number {
+  return getDatabase()
+    .delete(quotes)
+    .where(eq(quotes.guildId, guildId))
+    .returning({ quoteNumber: quotes.quoteNumber })
+    .all().length;
+}
+
 export function countAllQuotes(): number {
   return (
     getDatabase().select({ count: count() }).from(quotes).get()?.count ?? 0

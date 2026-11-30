@@ -24,6 +24,7 @@ export {
   reconcileGuilds,
   setGuildLimits,
   updateQuote,
+  wipeGuildQuotes,
 } from "@/db/queries";
 export type { QuotePage, QuoteUpdate } from "@/db/queries";
 export type { GuildSettings, NewQuote, Quote } from "@/db/schema";
