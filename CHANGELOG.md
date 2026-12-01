@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.1.0
+
+### Features
+
+- Add `/wipe` to delete every quote in a server and restart its quote numbering, after confirming with a button. It requires the Administrator permission by default.
+
+### Fixes
+
+- Commands mentioned in Quoter's messages, like `/export` or `/create-quote`, are now clickable.
+
 ## 6.0.3
 
 ### Fixes
