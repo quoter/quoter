@@ -16,7 +16,8 @@ import type {
 
 import { countGuildQuotes, listQuotes } from "@/db";
 import { buildCustomId, defineSlashCommand } from "@/lib/command";
-import { cleanString } from "@/lib/utils";
+import { commandMention } from "@/lib/command-mentions";
+import { cleanString, quoteNotFoundMessage } from "@/lib/utils";
 
 const commandName = "list-quotes";
 
@@ -35,8 +36,7 @@ export function renderQuoteList({
   if (quotes.length === 0) {
     return {
       components: [],
-      content:
-        "❌ **|** This server doesn't have any quotes stored. Use `/create-quote` to create one!",
+      content: quoteNotFoundMessage(),
       embeds: [],
     };
   }
@@ -75,7 +75,7 @@ export function renderQuoteList({
       new EmbedBuilder()
         .setTitle(`📜 Server Quotes • Page #${resolvedPage} of ${maxPage}`)
         .setColor(Colors.Blue)
-        .setDescription(`Use \`/quote\` to view a specific quote.
+        .setDescription(`Use ${commandMention("quote")} with an ID to view a specific quote.
 
 ${quoteList}`),
     ],
@@ -133,8 +133,7 @@ export const ListQuotesCommand = defineSlashCommand({
     const quoteCount = countGuildQuotes(interaction.guild.id);
     if (quoteCount === 0) {
       await interaction.reply({
-        content:
-          "❌ **|** This server doesn't have any quotes stored. Use `/create-quote` to create one!",
+        content: quoteNotFoundMessage(),
         flags: MessageFlags.Ephemeral,
       });
       return;

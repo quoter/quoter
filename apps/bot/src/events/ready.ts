@@ -4,6 +4,7 @@ import type { Client } from "discord.js";
 import { commands } from "@/commands";
 import { getConfig } from "@/config";
 import { deleteGuildsLeftBefore, reconcileGuilds } from "@/db";
+import { setCommandIds } from "@/lib/command-mentions";
 import { setManagedInterval } from "@/lib/timers";
 
 function cleanup(client: Client<true>) {
@@ -52,5 +53,6 @@ export async function ready(client: Client<true>) {
   const registered = await client.application.commands.set(
     [...commands.values()].map((c) => c.data.toJSON())
   );
+  setCommandIds(registered.values());
   console.log(`Registered ${registered.size} commands`);
 }

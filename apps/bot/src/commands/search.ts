@@ -8,9 +8,10 @@ import {
 
 import { getSearchCandidates } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
+import { commandMention } from "@/lib/command-mentions";
 import { getGuildId } from "@/lib/guild";
 import { searchQuotes } from "@/lib/search-quotes";
-import { cleanString } from "@/lib/utils";
+import { cleanString, quoteNotFoundMessage } from "@/lib/utils";
 
 export const SearchCommand = defineSlashCommand({
   cooldown: 5,
@@ -29,8 +30,7 @@ export const SearchCommand = defineSlashCommand({
 
     if (!quotes.length) {
       await interaction.reply({
-        content:
-          "❌ **|** This server doesn't have any quotes stored. Use `/create-quote` to create one!",
+        content: quoteNotFoundMessage(),
         flags: MessageFlags.Ephemeral,
       });
       return;
@@ -76,7 +76,7 @@ export const SearchCommand = defineSlashCommand({
     await interaction.reply({
       embeds: [
         new EmbedBuilder().setTitle("🔎 Search Results").setColor(Colors.Blue)
-          .setDescription(`Use \`/quote <ID>\` to view a specific quote.
+          .setDescription(`Use ${commandMention("quote")} with an ID to view a specific quote.
 
 ${list.join("\n")}`),
       ],

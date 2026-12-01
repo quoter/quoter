@@ -1,5 +1,7 @@
 import type { Client } from "discord.js";
 
+import { commandMention } from "@/lib/command-mentions";
+
 /**
  * Removes hyperlinks & (optionally) newlines from a string
  * @param string The string to clean
@@ -70,5 +72,5 @@ export function quoteNotFoundMessage(
   if (author !== null) {
     return "❌ **|** I couldn't find any quotes by that author.";
   }
-  return "❌ **|** This server doesn't have any quotes stored. Use `/create-quote` to create one!";
+  return `❌ **|** This server doesn't have any quotes stored. Use ${commandMention("create-quote")} to create one!`;
 }

@@ -10,14 +10,13 @@ import { commands } from "@/commands";
 import { getConfig } from "@/config";
 import { ensureGuild } from "@/db";
 import { parseCustomId } from "@/lib/command";
+import { commandMention } from "@/lib/command-mentions";
 
 type CommandInteraction =
   | ChatInputCommandInteraction
   | MessageContextMenuCommandInteraction;
 
 const cooldowns = new Collection<string, Collection<string, number>>();
-const errorMessage =
-  "❌ **|** Something went wrong while executing that command. Report this with `/bugs`!";
 
 /** Returns the seconds left on the user's cooldown, or 0 if they can proceed. */
 function takeCooldown(
@@ -105,6 +104,7 @@ export async function interactionCreate(
       : `command ${interaction.commandName}`;
     console.error(`Failed to execute ${interactionName}`, error);
 
+    const errorMessage = `❌ **|** Something went wrong while executing that command. Report this with ${commandMention("bugs")}!`;
     try {
       await (interaction.deferred || interaction.replied
         ? interaction.editReply({ content: errorMessage })

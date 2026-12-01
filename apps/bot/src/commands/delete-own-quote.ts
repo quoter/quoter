@@ -6,6 +6,7 @@ import {
 
 import { deleteQuote, getQuote } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
+import { commandMention } from "@/lib/command-mentions";
 import { getGuildId } from "@/lib/guild";
 
 export const DeleteOwnQuoteCommand = defineSlashCommand({
@@ -39,8 +40,7 @@ export const DeleteOwnQuoteCommand = defineSlashCommand({
 
     if (quote.quoterId !== interaction.user.id) {
       await interaction.reply({
-        content:
-          "❌ **|** You can only delete quotes that you created. If you have permission to use `/delete-quote`, you can use that to delete any quote.",
+        content: `❌ **|** You can only delete quotes that you created. If you have permission to use ${commandMention("delete-quote")}, you can use that to delete any quote.`,
         flags: MessageFlags.Ephemeral,
       });
       return;
