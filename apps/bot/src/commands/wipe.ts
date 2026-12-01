@@ -15,7 +15,6 @@ import { getGuildId } from "@/lib/guild";
 
 const commandName = "wipe";
 
-/** How long the confirmation buttons stay usable, in milliseconds. */
 export const confirmationTimeout = 60_000;
 
 function quoteCountLabel(count: number): string {
@@ -101,7 +100,7 @@ export const WipeCommand = defineSlashCommand({
             .setStyle(ButtonStyle.Secondary)
         ),
       ],
-      content: `⚠️ **|** This will permanently delete all ${quoteCountLabel(count)} in this server's quote book, and new quotes will start again from #1. This can't be undone, so consider using \`/export\` first to keep a backup.`,
+      content: `⚠️ **|** This will permanently delete all ${quoteCountLabel(count)} in this server's quote book. This can't be undone, so consider using \`/export\` first to keep a backup.`,
       flags: MessageFlags.Ephemeral,
     });
   },
