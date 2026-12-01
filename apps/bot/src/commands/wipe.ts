@@ -24,16 +24,9 @@ function quoteCountLabel(count: number): string {
 
 async function handleButtonPress(
   interaction: ButtonInteraction,
-  [action, userId, issuedAtValue]: string[]
+  [action]: string[]
 ): Promise<void> {
-  if (interaction.user.id !== userId) {
-    await interaction.reply({
-      content: "❌ **|** These buttons are not for you!",
-      flags: MessageFlags.Ephemeral,
-    });
-    return;
-  }
-
+  // The dialog is ephemeral, so only the user who ran /wipe can press these
   if (action === "cancel") {
     await interaction.update({
       components: [],
@@ -46,11 +39,7 @@ async function handleButtonPress(
     return;
   }
 
-  const issuedAt = Number(issuedAtValue);
-  if (
-    !Number.isFinite(issuedAt) ||
-    Date.now() - issuedAt > confirmationTimeout
-  ) {
+  if (Date.now() - interaction.message.createdTimestamp > confirmationTimeout) {
     await interaction.update({
       components: [],
       content:
@@ -85,18 +74,15 @@ export const WipeCommand = defineSlashCommand({
       return;
     }
 
-    const userId = interaction.user.id;
     await interaction.reply({
       components: [
         new ActionRowBuilder<ButtonBuilder>().addComponents(
           new ButtonBuilder()
-            .setCustomId(
-              buildCustomId(commandName, "confirm", userId, Date.now())
-            )
+            .setCustomId(buildCustomId(commandName, "confirm"))
             .setLabel(`Delete ${count === 1 ? "1 quote" : `${count} quotes`}`)
             .setStyle(ButtonStyle.Danger),
           new ButtonBuilder()
-            .setCustomId(buildCustomId(commandName, "cancel", userId))
+            .setCustomId(buildCustomId(commandName, "cancel"))
             .setLabel("Cancel")
             .setStyle(ButtonStyle.Secondary)
         ),

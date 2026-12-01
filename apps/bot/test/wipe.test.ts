@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, setSystemTime, test } from "bun:test";
+import { afterEach, beforeEach, expect, test } from "bun:test";
 
 import type {
   ButtonInteraction,
@@ -15,28 +15,25 @@ import {
 import { parseCustomId } from "@/lib/command";
 
 beforeEach(() => initializeDatabase());
-afterEach(() => {
-  setSystemTime();
-  closeDatabase();
-});
+afterEach(() => closeDatabase());
 
 interface Reply {
   content: string;
   components?: { toJSON: () => { components: { custom_id: string }[] } }[];
 }
 
-function runCommand(userId = "1") {
+function runCommand() {
   const replies: Reply[] = [];
   const interaction = {
     guildId: "guild",
     reply: (options: Reply) => replies.push(options),
-    user: { id: userId },
+    user: { id: "1" },
   } as unknown as ChatInputCommandInteraction;
   return { interaction, replies };
 }
 
-async function openDialog(userId = "1") {
-  const { interaction, replies } = runCommand(userId);
+async function openDialog() {
+  const { interaction, replies } = runCommand();
   await WipeCommand.execute(interaction);
   const customIds =
     replies[0]?.components?.[0]
@@ -46,19 +43,19 @@ async function openDialog(userId = "1") {
   return { cancel, confirm, reply: replies[0] };
 }
 
-async function press(customId: string, userId = "1") {
-  const replies: Reply[] = [];
+/** Presses a button on a dialog that was posted at `postedAt`. */
+async function press(customId: string, postedAt = Date.now()) {
   const updates: Reply[] = [];
   const interaction = {
     guildId: "guild",
-    reply: (options: Reply) => replies.push(options),
+    message: { createdTimestamp: postedAt },
     update: (options: Reply) => updates.push(options),
-    user: { id: userId },
+    user: { id: "1" },
   } as unknown as ButtonInteraction;
   const { commandName, args } = parseCustomId(customId);
   expect(commandName).toBe("wipe");
   await WipeCommand.onButton?.(interaction, args);
-  return { replies, updates };
+  return { updates };
 }
 
 function seedQuotes() {
@@ -96,24 +93,14 @@ test("keeps the quotes when cancelled", async () => {
   expect(countGuildQuotes("guild")).toBe(2);
 });
 
-test("ignores presses from other users", async () => {
-  seedQuotes();
-  const { confirm } = await openDialog("1");
-
-  const { replies, updates } = await press(confirm, "2");
-
-  expect(replies[0]?.content).toContain("not for you");
-  expect(updates).toHaveLength(0);
-  expect(countGuildQuotes("guild")).toBe(2);
-});
-
 test("keeps the quotes when the confirmation has expired", async () => {
   seedQuotes();
-  setSystemTime(new Date(1_000_000));
   const { confirm } = await openDialog();
-  setSystemTime(new Date(1_000_000 + confirmationTimeout + 1));
 
-  const { updates } = await press(confirm);
+  const { updates } = await press(
+    confirm,
+    Date.now() - confirmationTimeout - 1
+  );
 
   expect(updates[0]?.content).toContain("expired");
   expect(countGuildQuotes("guild")).toBe(2);
