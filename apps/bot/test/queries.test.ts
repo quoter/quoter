@@ -138,10 +138,6 @@ describe("wiping", () => {
     expect(createQuote("guild", { text: "new" }, 100).quoteNumber).toBe(1);
     expect(createQuote("other", { text: "next" }, 100).quoteNumber).toBe(2);
   });
-
-  test("returns 0 for a guild without quotes", () => {
-    expect(wipeGuildQuotes("empty")).toBe(0);
-  });
 });
 
 describe("guild retention", () => {

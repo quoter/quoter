@@ -15,7 +15,7 @@ import { getGuildId } from "@/lib/guild";
 
 const commandName = "wipe";
 
-export const confirmationTimeout = 60_000;
+const confirmationTimeout = 60_000;
 
 function quoteCountLabel(count: number): string {
   return `**${count}** ${count === 1 ? "quote" : "quotes"}`;
