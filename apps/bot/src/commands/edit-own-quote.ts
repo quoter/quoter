@@ -8,6 +8,7 @@ import {
 
 import { getQuote, updateQuote } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
+import { commandMention } from "@/lib/command-mentions";
 import { getGuildId, getGuildLimits } from "@/lib/guild";
 import { cleanString, mentionParse, trimQuotes } from "@/lib/utils";
 
@@ -51,8 +52,7 @@ export const EditOwnQuoteCommand = defineSlashCommand({
 
     if (quote.quoterId !== interaction.user.id) {
       await interaction.reply({
-        content:
-          "❌ **|** You can only edit quotes that you created. If you have permission to use `/edit-quote`, you can use that to edit any quote.",
+        content: `❌ **|** You can only edit quotes that you created. If you have permission to use ${commandMention("edit-quote")}, you can use that to edit any quote.`,
         flags: MessageFlags.Ephemeral,
       });
       return;

@@ -9,6 +9,7 @@ import {
 import type { Quote } from "@/db";
 import { createQuote, GuildQuoteLimitError } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
+import { commandMention } from "@/lib/command-mentions";
 import { getGuildId, getGuildLimits } from "@/lib/guild";
 import { cleanString, mentionParse, trimQuotes } from "@/lib/utils";
 
@@ -60,8 +61,7 @@ export const CreateQuoteCommand = defineSlashCommand({
         throw error;
       }
       await interaction.reply({
-        content:
-          "❌ **|** This server has too many quotes! Ask for this limit to be raised in the [Quoter support server](https://discord.gg/QzXTgS2CNk), or use `/delete-quote` before creating more.",
+        content: `❌ **|** This server has too many quotes! Ask for this limit to be raised in the [Quoter support server](https://discord.gg/QzXTgS2CNk), or use ${commandMention("delete-quote")} before creating more.`,
         flags: MessageFlags.Ephemeral,
       });
       return;

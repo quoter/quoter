@@ -11,6 +11,7 @@ import type { ButtonInteraction } from "discord.js";
 
 import { countGuildQuotes, wipeGuildQuotes } from "@/db";
 import { buildCustomId, defineSlashCommand } from "@/lib/command";
+import { commandMention } from "@/lib/command-mentions";
 import { getGuildId } from "@/lib/guild";
 
 const commandName = "wipe";
@@ -41,8 +42,7 @@ async function handleButtonPress(
   if (Date.now() - interaction.message.createdTimestamp > confirmationTimeout) {
     await interaction.update({
       components: [],
-      content:
-        "⌛ **|** This confirmation has expired. No quotes were deleted. Use `/wipe` again if you still want to wipe this server's quotes.",
+      content: `⌛ **|** This confirmation has expired. No quotes were deleted. Use ${commandMention("wipe")} again if you still want to wipe this server's quotes.`,
     });
     return;
   }
@@ -86,7 +86,7 @@ export const WipeCommand = defineSlashCommand({
             .setStyle(ButtonStyle.Secondary)
         ),
       ],
-      content: `⚠️ **|** This will permanently delete all ${quoteCountLabel(count)} in this server's quote book. This can't be undone, so consider using \`/export\` first to keep a backup.`,
+      content: `⚠️ **|** This will permanently delete all ${quoteCountLabel(count)} in this server's quote book. This can't be undone, so consider using ${commandMention("export")} first to keep a backup.`,
       flags: MessageFlags.Ephemeral,
     });
   },
