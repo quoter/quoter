@@ -20,6 +20,7 @@ import {
   markGuildLeft,
   reconcileGuilds,
   setGuildLimits,
+  wipeGuildQuotes,
 } from "@/db";
 
 beforeEach(() => {
@@ -112,6 +113,30 @@ describe("queries", () => {
     expect(getSearchCandidates("guild")).toEqual([
       { author: "world", quoteNumber: 1, text: "hello" },
     ]);
+  });
+});
+
+describe("wiping", () => {
+  test("deletes only the guild's quotes and keeps its settings", () => {
+    setGuildLimits("guild", { maxQuotes: 10 });
+    createQuote("guild", { text: "one" }, 100);
+    createQuote("guild", { text: "two" }, 100);
+    createQuote("other", { text: "kept" }, 100);
+
+    expect(wipeGuildQuotes("guild")).toBe(2);
+    expect(countGuildQuotes("guild")).toBe(0);
+    expect(countGuildQuotes("other")).toBe(1);
+    expect(getGuildSettings("guild")?.maxQuotes).toBe(10);
+  });
+
+  test("restarts quote numbering at 1", () => {
+    createQuote("guild", { text: "one" }, 100);
+    createQuote("guild", { text: "two" }, 100);
+    createQuote("other", { text: "kept" }, 100);
+    wipeGuildQuotes("guild");
+
+    expect(createQuote("guild", { text: "new" }, 100).quoteNumber).toBe(1);
+    expect(createQuote("other", { text: "next" }, 100).quoteNumber).toBe(2);
   });
 });
 

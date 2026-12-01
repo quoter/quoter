@@ -16,6 +16,7 @@ import { QuoteCommand } from "./quote";
 import { QuoteThisCommand } from "./quote-this";
 import { SearchCommand } from "./search";
 import { WhoQuotedCommand } from "./who-quoted";
+import { WipeCommand } from "./wipe";
 
 const allCommands: QuoterCommand[] = [
   EightBallCommand,
@@ -34,6 +35,7 @@ const allCommands: QuoterCommand[] = [
   QuoteCommand,
   SearchCommand,
   WhoQuotedCommand,
+  WipeCommand,
 ];
 
 export const commands = new Map(allCommands.map((c) => [c.data.name, c]));
