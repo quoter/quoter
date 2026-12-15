@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/seo";
 
-export const metadata: Metadata = { title: "File Format" };
+export const metadata = pageMetadata("/format");
+
 export default function FormatPage() {
   return (
     <>

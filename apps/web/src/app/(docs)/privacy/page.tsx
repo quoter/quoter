@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
-
 import { support } from "@/links";
+import { pageMetadata } from "@/seo";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata = pageMetadata("/privacy");
+
 export default function PrivacyPage() {
   return (
     <>

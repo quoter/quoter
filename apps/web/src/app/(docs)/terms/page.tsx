@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
-
 import { github, support } from "@/links";
+import { pageMetadata } from "@/seo";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata = pageMetadata("/terms");
+
 export default function TermsPage() {
   return (
     <>

@@ -6,6 +6,27 @@ import { HeroDemo, PosterDemo, RecallDemo, SaveDemo } from "@/components/demos";
 import { Icon } from "@/components/icon";
 import { Footer, Header, InviteButton } from "@/components/site";
 import { github, invite, support } from "@/links";
+import { pageMetadata, pages, siteUrl } from "@/seo";
+
+export const metadata = pageMetadata("/");
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  about: {
+    "@type": "SoftwareApplication",
+    applicationCategory: "SocialNetworkingApplication",
+    description: pages["/"].description,
+    installUrl: invite,
+    isAccessibleForFree: true,
+    name: "Quoter",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    sameAs: github,
+    url: siteUrl,
+  },
+  name: "Quoter",
+  url: siteUrl,
+};
 
 function Extra({
   children,
@@ -45,8 +66,9 @@ function Extras() {
         Edit your entries. Members with Manage Messages can edit any quote.
       </Extra>
       <Extra icon="file" title="Yours to keep">
-        Server managers can save a backup with <code>/export</code> and restore
-        it with <code>/import</code>.
+        Server managers can use <code>/export</code> to save a{" "}
+        <Link href="/format">JSON backup</Link> and <code>/import</code> to
+        restore it.
       </Extra>
       <Extra icon="code" title="Free &amp; open source">
         Explore Quoter’s source code on <a href={github}>GitHub</a> or{" "}
@@ -128,6 +150,9 @@ function Questions() {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json">
+        {JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
+      </script>
       <main id="top">
         <div className="sky">
           <Header />
@@ -141,8 +166,8 @@ export default function Home() {
                 </em>
               </h1>
               <p className="mx-auto mt-5.25 mb-5.75 max-w-[385px] text-[1.0625rem] leading-[1.46] text-[#243f64] sm:text-lg/[1.46] md:mx-0 md:my-7.75 md:max-w-[430px] lg:text-[1.3125rem]">
-                Save your friends’ funniest Discord messages and bring them back
-                with a single command.
+                Quoter is a Discord bot for saving and sharing your friends’
+                funniest messages.
               </p>
               <InviteButton />
             </div>

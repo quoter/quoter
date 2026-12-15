@@ -65,7 +65,10 @@ export function HeroDemo() {
     save.current?.focus({ preventScroll: true });
   }
   return (
-    <div className="relative min-w-0 max-md:w-full max-md:max-w-[465px]">
+    <div
+      className="relative min-w-0 max-md:w-full max-md:max-w-[465px]"
+      data-nosnippet
+    >
       <Image
         alt=""
         className="pointer-events-none absolute right-1.75 bottom-full w-[131px] md:right-3 md:w-40 lg:w-[198px]"
@@ -154,6 +157,7 @@ function Feature({
       <div
         aria-live="polite"
         className={`clouds grid w-full place-items-center rounded-3xl py-6.5 md:w-1/2 md:rounded-[34px] md:py-6 ${height} ${backdrops[illustration]}`}
+        data-nosnippet
       >
         {demo}
       </div>
