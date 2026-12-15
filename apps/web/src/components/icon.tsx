@@ -14,11 +14,17 @@ const icons = {
   tag: "M10 3 6 21M18 3l-4 18M4 8h17M3 16h17",
 };
 
-export function Icon({ name }: { name: keyof typeof icons }) {
+export function Icon({
+  className = "size-[1.16em]",
+  name,
+}: {
+  className?: string;
+  name: keyof typeof icons;
+}) {
   return (
     <svg
       aria-hidden="true"
-      className="icon"
+      className={`flex-none ${className}`}
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"

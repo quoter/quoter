@@ -41,8 +41,8 @@ export default function FormatPage() {
         The array must have at least one quote.
       </p>
       <h2 id="example">Example</h2>
-      <pre>
-        <code>{`[
+      <pre className="bg-ink my-[1em] overflow-auto rounded-2xl p-6 font-[monospace]">
+        <code className="bg-transparent p-0 font-[monospace] text-[0.9375rem] leading-[1.6] font-normal whitespace-pre text-white">{`[
     {
         "text": "This is a quote",
         "author": "Nick",

@@ -1,19 +1,15 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { Footer, Wordmark } from "@/components/site";
-
-import "./docs.css";
+import { Footer, Header } from "@/components/site";
 
 export default function DocsLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <header className="site-header container">
-        <Wordmark />
-        <Link href="/">← Go home</Link>
-      </header>
-      <main className="document">{children}</main>
-      <Footer />
+      <Header docs />
+      <main className="document mx-auto mt-12 mb-20 w-9/10 max-w-[46rem] wrap-anywhere">
+        {children}
+      </main>
+      <Footer docs />
     </>
   );
 }

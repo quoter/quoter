@@ -22,6 +22,11 @@ const config: NextConfig = {
       source: `/${name}`,
     }));
   },
+  turbopack: {
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"] },
+    },
+  },
 };
 
 export default config;

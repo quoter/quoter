@@ -15,9 +15,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/turbopack": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "catalog:"
   }
 }

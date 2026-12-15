@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import {
   Channel,
+  MessageCard,
   MessageMenu,
   OriginalMessage,
   Poster,
@@ -45,6 +46,11 @@ const menuQuote: Quote = {
   id: 82,
   text: "i’m on 2% and so is my phone",
 };
+const channelPadding = {
+  Recall: "pt-11.5",
+  Save: "pt-4 lg:pt-5.5",
+  Share: "pt-3.75",
+};
 const modes = [
   { icon: "save", label: "Save" },
   { icon: "shuffle", label: "Recall" },
@@ -59,15 +65,15 @@ export function HeroDemo() {
     save.current?.focus({ preventScroll: true });
   }
   return (
-    <div className="stage">
+    <div className="relative min-w-0 max-md:w-full max-md:max-w-[465px]">
       <Image
         alt=""
-        className="airplane"
+        className="pointer-events-none absolute right-1.75 bottom-full w-[131px] md:right-3 md:w-40 lg:w-[198px]"
         height={88}
         src="/art/plane.svg"
         width={198}
       />
-      <Channel>
+      <Channel padding={channelPadding[mode]}>
         {mode === "Save" && (
           <>
             <OriginalMessage quote={miso} />
@@ -79,16 +85,21 @@ export function HeroDemo() {
         )}
         {mode === "Share" && <Poster quote={miso} />}
       </Channel>
-      <div aria-label="Demo commands" className="choices" role="group">
+      <div
+        aria-label="Demo commands"
+        className="mt-5 flex items-center justify-center gap-1.25"
+        role="group"
+      >
         {modes.map(({ icon, label }) => (
           <button
             aria-pressed={mode === label}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-2.25 text-sm/[1.45] font-bold hover:bg-white/62 aria-pressed:bg-white aria-pressed:text-[#174ccd] aria-pressed:shadow-[0_2px_6px_#19417116] sm:gap-2.25 sm:px-3.5 sm:text-[0.9375rem] lg:px-4.5 lg:text-base/[1.45]"
             key={label}
             onClick={() => setMode(label)}
             ref={label === "Save" ? save : undefined}
             type="button"
           >
-            <Icon name={icon} />
+            <Icon className="size-[1.16em] max-[356px]:hidden" name={icon} />
             {label}
           </button>
         ))}
@@ -97,11 +108,17 @@ export function HeroDemo() {
   );
 }
 
+const backdrops = {
+  book: "[--pastel:linear-gradient(125deg,#efebff,#dcd2ff)]",
+  camera: "[--pastel:linear-gradient(145deg,#ffebbf,#ffcaaa)]",
+  find: "[--pastel:linear-gradient(135deg,#ccf6ef,#a8e9df)]",
+};
+
 interface FeatureProps {
   action: ReactNode;
   children: ReactNode;
   demo: ReactNode;
-  illustration: "book" | "find" | "camera";
+  illustration: keyof typeof backdrops;
   title: ReactNode;
 }
 
@@ -112,21 +129,32 @@ function Feature({
   illustration,
   title,
 }: FeatureProps) {
+  const height =
+    illustration === "camera"
+      ? "md:min-h-[386px]"
+      : "min-h-[287px] sm:min-h-[310px] md:min-h-[315px] lg:min-h-[350px]";
   return (
-    <article className={`feature ${illustration}`}>
-      <div className="story">
+    <article className="flex flex-col items-center justify-between gap-5.75 md:flex-row-reverse md:gap-0 md:even:flex-row">
+      <div className="w-full px-2 md:w-[41%] md:px-0">
         <Image
           alt=""
-          className="doodle"
+          className="-ml-1 w-[49px] md:w-[58px]"
           height={58}
           src={`/art/${illustration}.svg`}
           width={58}
         />
-        <h2>{title}</h2>
-        <p>{children}</p>
+        <h2 className="mt-2.25 mb-3.5 md:mt-3.25 md:mb-4.25 max-md:[&_br]:hidden">
+          {title}
+        </h2>
+        <p className="max-w-[420px] text-[1.0625rem] sm:text-lg/normal lg:text-xl/normal">
+          {children}
+        </p>
         {action}
       </div>
-      <div aria-live="polite" className="display">
+      <div
+        aria-live="polite"
+        className={`clouds grid w-full place-items-center rounded-3xl py-6.5 md:w-1/2 md:rounded-[34px] md:py-6 ${height} ${backdrops[illustration]}`}
+      >
         {demo}
       </div>
     </article>
@@ -144,20 +172,20 @@ export function SaveDemo() {
     <Feature
       action={
         <button
-          className="try"
+          className="action-link mt-2.5 max-md:flex-row-reverse md:mt-4.5"
           onClick={() => setSaved(!saved)}
           ref={toggle}
           type="button"
         >
-          <Icon name="back" />
+          <Icon className="size-[1.16em] max-md:-rotate-90" name="back" />
           {saved ? "Show the menu again" : "Try it here"}
         </button>
       }
       demo={
         saved ? (
-          <div className="clipping">
+          <MessageCard>
             <SavedQuote quote={menuQuote} />
-          </div>
+          </MessageCard>
         ) : (
           <MessageMenu onSave={save} quote={menuQuote} />
         )
@@ -170,7 +198,8 @@ export function SaveDemo() {
         </>
       }
     >
-      Right-click a message, then select <strong>Apps → Quote This</strong>.
+      Right-click a message, then select{" "}
+      <strong className="text-ink whitespace-nowrap">Apps → Quote This</strong>.
       Quoter saves the text, who said it, and a link back to the conversation.
     </Feature>
   );
@@ -201,18 +230,22 @@ export function RecallDemo() {
   return (
     <Feature
       action={
-        <button className="try" onClick={shuffle} type="button">
+        <button
+          className="action-link mt-2.5 md:mt-4.5"
+          onClick={shuffle}
+          type="button"
+        >
           <Icon name="shuffle" />
           Shuffle quotes
         </button>
       }
       demo={
-        <div className="clipping" key={quote.id}>
+        <MessageCard key={quote.id}>
           {original ? (
             <>
               <OriginalMessage quote={quote} />
               <button
-                className="return"
+                className="text-chat-link mt-5.75 ml-10.5 flex items-center gap-2 text-[15px] hover:underline lg:ml-14"
                 onClick={toggleOriginal}
                 ref={focusReplacement}
                 type="button"
@@ -228,7 +261,7 @@ export function RecallDemo() {
               quote={quote}
             />
           )}
-        </div>
+        </MessageCard>
       }
       illustration="find"
       title={
@@ -250,7 +283,7 @@ export function PosterDemo() {
     <Feature
       action={
         <button
-          className="try"
+          className="action-link mt-2.5 md:mt-4.5"
           onClick={() => setIndex((index + 1) % samples.length)}
           type="button"
         >
@@ -258,9 +291,9 @@ export function PosterDemo() {
         </button>
       }
       demo={
-        <div className="clipping" key={samples[index].id}>
+        <MessageCard key={samples[index].id}>
           <Poster quote={samples[index]} />
-        </div>
+        </MessageCard>
       }
       illustration="camera"
       title="Truly inspiring."
