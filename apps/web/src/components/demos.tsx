@@ -66,12 +66,12 @@ export function HeroDemo() {
   }
   return (
     <div
-      className="relative min-w-0 max-md:w-full max-md:max-w-[465px]"
+      className="relative min-w-0 max-md:w-full max-md:max-w-116.25"
       data-nosnippet
     >
       <Image
         alt=""
-        className="pointer-events-none absolute right-1.75 bottom-full w-[131px] md:right-3 md:w-40 lg:w-[198px]"
+        className="pointer-events-none absolute right-1.75 bottom-full w-32.75 md:right-3 md:w-40 lg:w-49.5"
         height={88}
         src="/art/plane.svg"
         width={198}
@@ -131,14 +131,14 @@ function Feature({
 }: FeatureProps) {
   const height =
     illustration === "camera"
-      ? "md:min-h-[386px]"
-      : "min-h-[287px] sm:min-h-[310px] md:min-h-[315px] lg:min-h-[350px]";
+      ? "md:min-h-96.5"
+      : "min-h-71.75 sm:min-h-77.5 md:min-h-78.75 lg:min-h-87.5";
   return (
     <article className="flex flex-col items-center justify-between gap-5.75 md:flex-row-reverse md:gap-0 md:even:flex-row">
       <div className="w-full px-2 md:w-[41%] md:px-0">
         <Image
           alt=""
-          className="-ml-1 w-[49px] md:w-[58px]"
+          className="-ml-1 w-12.25 md:w-14.5"
           height={58}
           src={`/art/${illustration}.svg`}
           width={58}
@@ -146,7 +146,7 @@ function Feature({
         <h2 className="mt-2.25 mb-3.5 md:mt-3.25 md:mb-4.25 max-md:[&_br]:hidden">
           {title}
         </h2>
-        <p className="max-w-[420px] text-[1.0625rem] sm:text-lg/normal lg:text-xl/normal">
+        <p className="max-w-105 text-[1.0625rem] sm:text-lg/normal lg:text-xl/normal">
           {children}
         </p>
         {action}

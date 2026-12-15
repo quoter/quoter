@@ -34,7 +34,7 @@ export function InviteButton() {
     <a className={primaryButton} href={invite}>
       <Image
         alt=""
-        className="w-[23px] sm:h-[21px] sm:w-[27px]"
+        className="w-5.75 sm:h-5.25 sm:w-6.75"
         height={21}
         src="/discord.svg"
         width={27}
@@ -75,7 +75,7 @@ function Navigation() {
 
 export function Header({ docs = false }: { docs?: boolean }) {
   return (
-    <header className="mx-auto flex h-18 w-9/10 max-w-[1060px] items-center justify-between sm:h-20 md:h-[106px]">
+    <header className="mx-auto flex h-18 w-9/10 max-w-265 items-center justify-between sm:h-20 md:h-26.5">
       <Wordmark />
       {docs ? <Link href="/">← Go home</Link> : <Navigation />}
     </header>
@@ -85,7 +85,7 @@ export function Header({ docs = false }: { docs?: boolean }) {
 export function Footer({ docs = false }: { docs?: boolean }) {
   return (
     <footer
-      className={`mx-auto flex w-9/10 max-w-[1040px] flex-col items-center justify-between gap-5.5 pt-6 pb-8.75 sm:flex-row sm:pt-5.5 sm:pb-11.5 ${docs ? "border-t-2 border-divider" : ""}`}
+      className={`mx-auto flex w-9/10 max-w-260 flex-col items-center justify-between gap-5.5 pt-6 pb-8.75 sm:flex-row sm:pt-5.5 sm:pb-11.5 ${docs ? "border-t-2 border-divider" : ""}`}
     >
       <Wordmark compact />
       <nav

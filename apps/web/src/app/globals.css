@@ -87,7 +87,7 @@
 }
 
 @utility page-section {
-  @apply mx-auto w-[92%] max-w-[500px] md:w-9/10 md:max-w-[1040px];
+  @apply mx-auto w-[92%] max-w-125 md:w-9/10 md:max-w-260;
 }
 
 @utility action-link {

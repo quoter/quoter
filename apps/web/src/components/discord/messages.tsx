@@ -15,9 +15,9 @@ const chatSurface =
   "overflow-hidden rounded-xl border border-white/11 bg-chat text-left text-[15px] leading-[1.32] font-[450] text-[#e4e4e7] scheme-dark lg:text-[17px]";
 
 const avatarSizes = {
-  command: "size-4 lg:size-[17px]",
+  command: "size-4 lg:size-4.25",
   menu: "w-[clamp(19px,6cqw,25px)]",
-  message: "mt-0.5 size-[33px] lg:size-10.5",
+  message: "mt-0.5 size-8.25 lg:size-10.5",
 };
 
 type User = keyof typeof userColors;
@@ -60,9 +60,9 @@ export function Channel({
 }) {
   return (
     <div
-      className={`${chatSurface} min-h-[318px] shadow-channel [--embed-width:fit-content] [--poster-width:268px] lg:min-h-[360px] lg:rounded-[17px]`}
+      className={`${chatSurface} min-h-79.5 shadow-channel [--embed-width:fit-content] [--poster-width:268px] lg:min-h-90 lg:rounded-[17px]`}
     >
-      <div className="flex h-11 items-center gap-4.5 border-b border-white/8 px-3.5 text-[#bcbcc3] lg:h-[55px] lg:px-5.25">
+      <div className="flex h-11 items-center gap-4.5 border-b border-white/8 px-3.5 text-[#bcbcc3] lg:h-13.75 lg:px-5.25">
         <Icon className="size-6 text-[#92939b]" name="tag" />
         <strong className="mr-auto -ml-2.5 font-bold text-[#f3f3f6]">
           general
@@ -81,7 +81,7 @@ export function Channel({
 export function MessageCard({ children }: { children: ReactNode }) {
   return (
     <div
-      className={`${chatSurface} w-9/10 max-w-[418px] px-3 py-4 shadow-message motion-safe:animate-arrive lg:rounded-[15px] lg:px-4.75 lg:pt-5.25 lg:pb-5.5`}
+      className={`${chatSurface} w-9/10 max-w-104.5 px-3 py-4 shadow-message motion-safe:animate-arrive lg:rounded-[15px] lg:px-4.75 lg:pt-5.25 lg:pb-5.5`}
     >
       {children}
     </div>
@@ -170,7 +170,7 @@ function Reply({
       <div className="mb-1.5 ml-3.75 flex items-center gap-1 text-[12px] font-medium text-[#a5a5ae] not-first:mt-5 lg:ml-5.25 lg:gap-1.25 lg:text-[14px]">
         <span
           aria-hidden="true"
-          className="mt-2.25 mr-0.75 h-[13px] w-[21px] rounded-tl-md border-t-2 border-l-2 border-[#49494f] lg:w-7"
+          className="mt-2.25 mr-0.75 h-3.25 w-5.25 rounded-tl-md border-t-2 border-l-2 border-[#49494f] lg:w-7"
         />
         <Avatar user={user} variant="command" />
         <b className={userColors[user]}>{user}</b> used{" "}
@@ -193,7 +193,7 @@ function Embed({
   const accent = saved ? "border-[#57f287]" : "border-[#3498db]";
   return (
     <div
-      className={`mt-1.25 w-[var(--embed-width,100%)] max-w-full rounded-[5px] border-l-4 bg-[#29292d] px-2.75 py-2.5 text-[14px] inset-ring inset-ring-white/5 lg:pt-3.25 lg:pr-4.25 lg:pb-3.5 lg:pl-3.25 lg:text-[15px] ${accent}`}
+      className={`mt-1.25 w-(--embed-width,100%) max-w-full rounded-[5px] border-l-4 bg-[#29292d] px-2.75 py-2.5 text-[14px] inset-ring inset-ring-white/5 lg:pt-3.25 lg:pr-4.25 lg:pb-3.5 lg:pl-3.25 lg:text-[15px] ${accent}`}
     >
       {children}
     </div>
@@ -257,7 +257,7 @@ export function RandomQuote({
 export function Poster({ quote }: { quote: Example }) {
   return (
     <Reply command="/inspire" quote={quote}>
-      <div className="@container relative mt-1.5 aspect-3/2 w-[var(--poster-width,318px)] max-w-full overflow-hidden rounded-md text-center font-[Georgia,serif] leading-[1.1] font-normal text-[#101217]">
+      <div className="@container relative mt-1.5 aspect-3/2 w-(--poster-width,318px) max-w-full overflow-hidden rounded-md text-center font-[Georgia,serif] leading-[1.1] font-normal text-[#101217]">
         <Image
           alt=""
           className="object-cover"
@@ -281,7 +281,7 @@ export function Poster({ quote }: { quote: Example }) {
 const menuSurface =
   "absolute rounded-[11px] text-[clamp(13px,3.7cqw,16px)] leading-[1.2] font-[540] shadow-menu";
 const menuItem =
-  "flex h-[33px] items-center justify-between rounded-md px-1.25 xs:h-[39px] xs:px-2.5";
+  "flex h-8.25 items-center justify-between rounded-md px-1.25 xs:h-9.75 xs:px-2.5";
 
 export function MessageMenu({
   quote,
@@ -291,7 +291,7 @@ export function MessageMenu({
   onSave: () => void;
 }) {
   return (
-    <div className="@container relative w-[92%] max-w-[438px] pb-35 xs:pb-[165px]">
+    <div className="@container relative w-[92%] max-w-109.5 pb-35 xs:pb-41.25">
       <div
         className={`${chatSurface} px-3 pt-4 pb-7.25 shadow-message lg:rounded-[15px] lg:px-5 lg:pt-5.25`}
       >
@@ -318,7 +318,7 @@ export function MessageMenu({
         </span>
       </div>
       <button
-        className={`${menuSurface} group bottom-[43px] left-[48%] flex w-[49%] items-center gap-[2.4cqw] border-6 border-menu bg-[#5663e9] px-[2.7cqw] py-2.25 text-white hover:bg-[#4352d0] xs:bottom-12.5 xs:left-[51%] xs:w-[42%]`}
+        className={`${menuSurface} group bottom-10.75 left-[48%] flex w-[49%] items-center gap-[2.4cqw] border-6 border-menu bg-[#5663e9] px-[2.7cqw] py-2.25 text-white hover:bg-[#4352d0] xs:bottom-12.5 xs:left-[51%] xs:w-[42%]`}
         onClick={onSave}
         type="button"
       >

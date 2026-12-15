@@ -41,7 +41,7 @@ function Extra({
     <article className="grid grid-cols-[46px_1fr] items-start gap-x-3.25 md:block">
       <Image
         alt=""
-        className="row-span-2 w-[45px] md:mb-3.25 md:-ml-1 md:inline md:w-[53px] md:align-baseline"
+        className="row-span-2 w-11.25 md:mb-3.25 md:-ml-1 md:inline md:w-13.25 md:align-baseline"
         height={53}
         src={`/art/${icon}.svg`}
         width={53}
@@ -108,7 +108,7 @@ function Questions() {
       <div className="text-center">
         <Image
           alt=""
-          className="mx-auto mb-3 w-[145px] md:mb-5 md:h-[117px] md:w-[196px]"
+          className="mx-auto mb-3 w-36.25 md:mb-5 md:h-29.25 md:w-49"
           height={117}
           src="/art/questions.svg"
           width={196}
@@ -156,8 +156,8 @@ export default function Home() {
       <main id="top">
         <div className="sky">
           <Header />
-          <div className="mx-auto flex w-[92%] max-w-[1040px] flex-col items-center gap-19.5 pt-8.5 pb-8.25 sm:w-9/10 sm:pb-10.5 md:grid md:grid-cols-[1fr_48%] md:gap-[4%] md:pt-20 md:pb-18.75 lg:pt-24.25">
-            <div className="sparkles relative text-center max-md:w-full max-md:max-w-[430px] md:pb-13.5 md:text-left">
+          <div className="mx-auto flex w-[92%] max-w-260 flex-col items-center gap-19.5 pt-8.5 pb-8.25 sm:w-9/10 sm:pb-10.5 md:grid md:grid-cols-[1fr_48%] md:gap-[4%] md:pt-20 md:pb-18.75 lg:pt-24.25">
+            <div className="sparkles relative text-center max-md:w-full max-md:max-w-107.5 md:pb-13.5 md:text-left">
               <h1 className="text-[min(12.8vw,4.3rem)] leading-none tracking-[-0.055em] text-nowrap md:text-[min(6.5vw,4.875rem)] md:leading-[0.99] md:tracking-[-0.046em]">
                 Your server’s
                 <br />
@@ -165,7 +165,7 @@ export default function Home() {
                   quote book.
                 </em>
               </h1>
-              <p className="mx-auto mt-5.25 mb-5.75 max-w-[385px] text-[1.0625rem] leading-[1.46] text-[#243f64] sm:text-lg/[1.46] md:mx-0 md:my-7.75 md:max-w-[430px] lg:text-[1.3125rem]">
+              <p className="mx-auto mt-5.25 mb-5.75 max-w-96.25 text-[1.0625rem] leading-[1.46] text-[#243f64] sm:text-lg/[1.46] md:mx-0 md:my-7.75 md:max-w-107.5 lg:text-[1.3125rem]">
                 Quoter is a Discord bot for saving and sharing your friends’
                 funniest messages.
               </p>
@@ -185,7 +185,7 @@ export default function Home() {
         </section>
         <Extras />
         <Questions />
-        <section className="horizon min-h-64 pt-14.25 pb-21.25 text-center md:min-h-[350px] md:pt-21.75 md:pb-25">
+        <section className="horizon min-h-64 pt-14.25 pb-21.25 text-center md:min-h-87.5 md:pt-21.75 md:pb-25">
           <h2 className="mb-5.75 text-[min(8.8vw,2.5rem)] tracking-[-0.046em] md:mb-7.25 md:text-[clamp(2.5rem,4.7vw,3.5rem)]">
             Ready for quote <em className="text-brand not-italic">#1?</em>
           </h2>
