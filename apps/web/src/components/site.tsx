@@ -44,30 +44,21 @@ export function InviteButton() {
   );
 }
 
-const navLink =
-  "inline-flex items-center justify-center gap-2.25 underline-offset-4 hover:underline";
+const navLink = "underline-offset-4 hover:underline";
 
 function Navigation() {
   return (
     <nav
       aria-label="Main"
-      className="flex items-center gap-4 text-sm/[1.45] font-bold max-[366px]:gap-2.5 max-[366px]:text-[0.8125rem] md:gap-[clamp(18px,3vw,34px)] md:text-base/[1.45]"
+      className="flex items-center gap-5 text-sm/[1.45] font-bold md:gap-[clamp(18px,3vw,34px)] md:text-base/[1.45]"
     >
-      <a className={`${navLink} max-sm:hidden`} href="#features">
-        How it works
-      </a>
-      <a className={navLink} href="#faq">
-        FAQ
-      </a>
-      <a className={navLink} href={github}>
-        <Image
-          alt=""
-          className="size-[19px] max-[366px]:hidden"
-          height={19}
-          src="/github.svg"
-          width={19}
-        />{" "}
-        GitHub
+      <a
+        aria-label="Quoter on GitHub"
+        className="-mx-2.5 grid size-11 place-items-center rounded-full hover:bg-white/40"
+        href={github}
+        title="Quoter on GitHub"
+      >
+        <Image alt="" height={22} src="/github.svg" width={22} />
       </a>
       <a className={navLink} href={support}>
         Support
