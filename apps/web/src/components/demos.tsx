@@ -88,11 +88,8 @@ export function HeroDemo() {
         )}
         {mode === "Share" && <Poster quote={miso} />}
       </Channel>
-      <div
-        aria-label="Demo commands"
-        className="mt-5 flex items-center justify-center gap-1.25"
-        role="group"
-      >
+      <fieldset className="mt-5 flex min-w-0 items-center justify-center gap-1.25">
+        <legend className="sr-only">Demo commands</legend>
         {modes.map(({ icon, label }) => (
           <button
             aria-pressed={mode === label}
@@ -106,7 +103,7 @@ export function HeroDemo() {
             {label}
           </button>
         ))}
-      </div>
+      </fieldset>
     </div>
   );
 }
