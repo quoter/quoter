@@ -1,0 +1,37 @@
+.document {
+  width: min(90%, 46rem);
+  margin: 3rem auto 5rem;
+  overflow-wrap: anywhere;
+}
+.document h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+.document h2 {
+  margin-top: 2.5rem;
+  font-size: 1.75rem;
+}
+.document p,
+.document li {
+  line-height: 1.7;
+  color: var(--body);
+  margin-top: 1rem;
+}
+.document ul {
+  padding-left: 1.5rem;
+}
+.document pre {
+  background: var(--ink);
+  overflow: auto;
+  padding: 1.5rem;
+  border-radius: 1rem;
+}
+.document pre code {
+  font: 0.9375rem/1.6 monospace;
+  white-space: pre;
+  padding: 0;
+  color: white;
+  background: none;
+}
+.document + .site-footer {
+  border-top: 2px solid #e4eef9;
+}

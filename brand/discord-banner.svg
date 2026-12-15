@@ -1,0 +1,48 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 272" width="1800" height="720" role="img" aria-label="Quoter — paper plane in a blue sky">
+<defs>
+  <linearGradient id="sky" x1="0.12" y1="0" x2="0.46" y2="1">
+    <stop stop-color="#82bdff"/>
+    <stop offset=".6" stop-color="#aedaff"/>
+    <stop offset="1" stop-color="#d9efff"/>
+  </linearGradient>
+  <path id="spark" d="M0-16Q2-2 14 0Q2 2 0 16Q-2 2-14 0Q-2-2 0-16Z"/>
+</defs>
+<rect width="680" height="272" fill="url(#sky)"/>
+<g fill="white">
+  <g opacity=".38">
+    <path d="M-10 61Q15 55 32 65Q63 42 91 72Q115 71 132 86H-10Z"/>
+    <path d="M284 74Q292 63 312 64Q336 34 368 61Q387 59 402 74Z"/>
+    <path d="M617 32Q641 12 663 19Q684-4 710 10V32Z"/>
+  </g>
+  <path opacity=".46" d="M0 109Q37 107 61 150Q95 137 128 167Q156 153 192 199Q210 177 250 196L410 232Q413 195 452 192Q483 162 525 180Q542 132 593 139Q623 83 680 90V272H0Z"/>
+  <path opacity=".66" d="M0 135Q38 143 41 183Q87 155 127 201Q159 180 184 214Q222 195 243 220Q296 192 335 230Q368 189 410 212Q439 181 478 216Q519 178 552 191Q557 146 610 155Q645 116 680 134V272H0Z"/>
+  <path d="M0 184Q42 168 75 204Q123 177 156 232Q187 207 219 234Q257 215 282 249Q319 226 346 245Q376 208 423 240Q457 220 494 247Q517 208 561 222Q586 168 627 192Q654 162 680 165V272H0Z"/>
+  <use xlink:href="#spark" x="72" y="123"/>
+  <use xlink:href="#spark" transform="translate(95 109) scale(.46)"/>
+  <use xlink:href="#spark" transform="translate(362 153) scale(.76)"/>
+  <use xlink:href="#spark" transform="translate(595 70) scale(.9)"/>
+  <use xlink:href="#spark" transform="translate(614 53) scale(.42)"/>
+  <use xlink:href="#spark" transform="translate(269 48) scale(.49)"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M139 63q11-5 20 6 4-12 17-12m12-15q9-2 14 5 3-8 12-8" stroke="#316bb8" stroke-width="3.1"/>
+  <path d="M147 191C180 145 251 128 299 145S345 204 296 197C232 188 247 110 312 111S386 149 440 116" stroke="#3361aa" stroke-width="3.6" stroke-dasharray="6 10"/>
+</g>
+<g stroke="#143669" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(417 54) scale(1.15)">
+    <path d="M0 32 117 0 61 88 41 51Z" fill="#fff"/>
+      <path d="M117 0 26 44 30 74 41 51Z" fill="#99c8ff"/>
+      <path d="M41 51 30 74 48 64Z" fill="#3974ec"/>
+      <g transform="rotate(-33 73 46)">
+<g transform="translate(61 39) scale(0.49)" fill="#3564ef" stroke="none">
+    <path d="M0 9C0-3 18-3 18 9C18 19 11 26 3 28L1 23Q8 19 8 17A8 8 0 0 1 0 9Z M23 9C23-3 41-3 41 9C41 19 34 26 26 28L24 23Q31 19 31 17A8 8 0 0 1 23 9Z"/>
+</g>
+</g>
+
+  </g>
+  <g fill="#ffe16a" stroke-width="3">
+    <use xlink:href="#spark" transform="translate(415 63) scale(.92)"/>
+    <use xlink:href="#spark" transform="translate(532 145) scale(.87)"/>
+  </g>
+</g>
+</svg>

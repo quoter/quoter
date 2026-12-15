@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024" role="img" aria-label="Quoter">
+<defs>
+  <linearGradient id="sky" x2="0.3" y2="1">
+    <stop stop-color="#e9f7ff"/>
+    <stop offset="1" stop-color="#acd8ff"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" fill="url(#sky)"/>
+<g transform="translate(10 12) scale(1.1)">
+  <path fill="#285df5" d="M20 0C9 0 0 7 0 17c0 5 2 9 7 12l-3 8q7-1 12-4C29 35 40 27 40 17S31 0 20 0Z"/><g fill="white"><circle cx="11" cy="17" r="2.6"/><circle cx="20" cy="17" r="2.6"/><circle cx="29" cy="17" r="2.6"/></g>
+</g>
+</svg>
