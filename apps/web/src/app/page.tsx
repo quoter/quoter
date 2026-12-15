@@ -60,7 +60,7 @@ function Extras() {
   return (
     <section
       aria-label="Managing your quote book"
-      className="page-section border-divider grid gap-7.25 border-y-2 px-1.75 py-9.5 md:grid-cols-3 md:gap-[5%] md:px-2 md:pt-11.75 md:pb-12.75"
+      className="page-section grid gap-7.25 border-y-2 border-divider px-1.75 py-9.5 md:grid-cols-3 md:gap-[5%] md:px-2 md:pt-11.75 md:pb-12.75"
     >
       <Extra icon="shield" title="Easy moderation">
         Edit your entries. Members with Manage Messages can edit any quote.
@@ -84,11 +84,11 @@ function Extras() {
 function Question({ children, title }: { children: ReactNode; title: string }) {
   return (
     <details className="group border-b-[1.5px] border-[#dbe6f4]" name="faq">
-      <summary className="hover:text-brand flex list-none items-center justify-between gap-2 py-4 text-[1.0625rem] leading-[1.35] font-[720] tracking-[-0.02em] md:gap-4 md:py-5 md:text-lg/[1.35] lg:text-xl/[1.35] [&::-webkit-details-marker]:hidden">
+      <summary className="flex list-none items-center justify-between gap-2 py-4 text-[1.0625rem] leading-[1.35] font-[720] tracking-[-0.02em] hover:text-brand md:gap-4 md:py-5 md:text-lg/[1.35] lg:text-xl/[1.35] [&::-webkit-details-marker]:hidden">
         {title}
         <span
           aria-hidden="true"
-          className="font-display text-brand w-6 flex-none text-center text-[28px] leading-none font-medium after:content-['+'] group-open:after:content-['−']"
+          className="w-6 flex-none text-center font-display text-[28px] leading-none font-medium text-brand after:content-['+'] group-open:after:content-['−']"
         />
       </summary>
       <p className="-mt-1 mr-4 mb-5.75 text-base/normal md:mr-8.75 md:text-lg/normal">
@@ -114,7 +114,7 @@ function Questions() {
           width={196}
         />
         <h2 id="questions">Any questions?</h2>
-        <a className="action-link mt-2.75" href={support}>
+        <a className="mt-2.75 action-link" href={support}>
           Join the support server <Icon name="external" />
         </a>
       </div>
@@ -161,7 +161,7 @@ export default function Home() {
               <h1 className="text-[min(12.8vw,4.3rem)] leading-none tracking-[-0.055em] text-nowrap md:text-[min(6.5vw,4.875rem)] md:leading-[0.99] md:tracking-[-0.046em]">
                 Your server’s
                 <br />
-                <em className="underlined text-brand relative not-italic">
+                <em className="underlined relative text-brand not-italic">
                   quote book.
                 </em>
               </h1>

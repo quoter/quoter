@@ -41,14 +41,14 @@
     @apply motion-safe:scroll-smooth;
   }
   body {
-    @apply text-ink bg-white font-sans text-lg/[1.45] font-medium;
+    @apply bg-white font-sans text-lg/[1.45] font-medium text-ink;
   }
   h1,
   h2 {
     @apply font-display text-[clamp(2rem,3.85vw,2.875rem)] leading-[1.08] font-[910] tracking-[-0.041em] text-balance;
   }
   p {
-    @apply text-body text-lg/normal tracking-[-0.014em];
+    @apply text-lg/normal tracking-[-0.014em] text-body;
   }
   :is(p, li) a {
     @apply text-link underline underline-offset-3;
@@ -78,7 +78,7 @@
     }
     p,
     li {
-      @apply text-body mt-4 leading-[1.7];
+      @apply mt-4 leading-[1.7] text-body;
     }
     ul {
       @apply my-[1em] list-disc pl-6;
@@ -91,7 +91,7 @@
 }
 
 @utility action-link {
-  @apply text-link inline-flex items-center gap-2.25 py-1 text-base/[1.4] font-[750] underline-offset-4 hover:underline md:text-lg/[1.4];
+  @apply inline-flex items-center gap-2.25 py-1 text-base/[1.4] font-[750] text-link underline-offset-4 hover:underline md:text-lg/[1.4];
 
   & > svg {
     width: 19px;

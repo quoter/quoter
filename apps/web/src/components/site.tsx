@@ -11,7 +11,7 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
     : "max-[366px]:text-[22px] md:gap-2.5 md:text-[34px]";
   return (
     <Link
-      className={`font-display flex items-center gap-1.75 text-[26px] leading-none font-extrabold tracking-[-0.012em] md:font-[820] md:tracking-tight ${size}`}
+      className={`flex items-center gap-1.75 font-display text-[26px] leading-none font-extrabold tracking-[-0.012em] md:font-[820] md:tracking-tight ${size}`}
       href="/#top"
     >
       <Image
@@ -85,7 +85,7 @@ export function Header({ docs = false }: { docs?: boolean }) {
 export function Footer({ docs = false }: { docs?: boolean }) {
   return (
     <footer
-      className={`mx-auto flex w-9/10 max-w-[1040px] flex-col items-center justify-between gap-5.5 pt-6 pb-8.75 sm:flex-row sm:pt-5.5 sm:pb-11.5 ${docs ? "border-divider border-t-2" : ""}`}
+      className={`mx-auto flex w-9/10 max-w-[1040px] flex-col items-center justify-between gap-5.5 pt-6 pb-8.75 sm:flex-row sm:pt-5.5 sm:pb-11.5 ${docs ? "border-t-2 border-divider" : ""}`}
     >
       <Wordmark compact />
       <nav

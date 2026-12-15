@@ -60,7 +60,7 @@ export function Channel({
 }) {
   return (
     <div
-      className={`${chatSurface} shadow-channel min-h-[318px] [--embed-width:fit-content] [--poster-width:268px] lg:min-h-[360px] lg:rounded-[17px]`}
+      className={`${chatSurface} min-h-[318px] shadow-channel [--embed-width:fit-content] [--poster-width:268px] lg:min-h-[360px] lg:rounded-[17px]`}
     >
       <div className="flex h-11 items-center gap-4.5 border-b border-white/8 px-3.5 text-[#bcbcc3] lg:h-[55px] lg:px-5.25">
         <Icon className="size-6 text-[#92939b]" name="tag" />
@@ -81,7 +81,7 @@ export function Channel({
 export function MessageCard({ children }: { children: ReactNode }) {
   return (
     <div
-      className={`${chatSurface} shadow-message motion-safe:animate-arrive w-9/10 max-w-[418px] px-3 py-4 lg:rounded-[15px] lg:px-4.75 lg:pt-5.25 lg:pb-5.5`}
+      className={`${chatSurface} w-9/10 max-w-[418px] px-3 py-4 shadow-message motion-safe:animate-arrive lg:rounded-[15px] lg:px-4.75 lg:pt-5.25 lg:pb-5.5`}
     >
       {children}
     </div>
@@ -239,7 +239,7 @@ export function RandomQuote({
         <b className="mb-1.5 block text-[#f4f4f6]">{quote.author}</b>
         <div>“{quote.text}”</div>
         <button
-          className="text-chat-link my-0.75 block border-l-4 border-[#55555c] pl-2.5 text-left hover:underline"
+          className="my-0.75 block border-l-4 border-[#55555c] pl-2.5 text-left text-chat-link hover:underline"
           onClick={onOriginal}
           ref={originalRef}
           type="button"
@@ -291,15 +291,15 @@ export function MessageMenu({
   onSave: () => void;
 }) {
   return (
-    <div className="xs:pb-[165px] @container relative w-[92%] max-w-[438px] pb-35">
+    <div className="@container relative w-[92%] max-w-[438px] pb-35 xs:pb-[165px]">
       <div
-        className={`${chatSurface} shadow-message px-3 pt-4 pb-7.25 lg:rounded-[15px] lg:px-5 lg:pt-5.25`}
+        className={`${chatSurface} px-3 pt-4 pb-7.25 shadow-message lg:rounded-[15px] lg:px-5 lg:pt-5.25`}
       >
         <Message user={quote.author}>{quote.text}</Message>
       </div>
       <div
         aria-hidden="true"
-        className={`${menuSurface} bg-menu xs:left-[8%] xs:w-[43%] bottom-2.25 left-[4%] w-[44%] border border-white/13 p-1.75 text-[#e4e4e8]`}
+        className={`${menuSurface} bottom-2.25 left-[4%] w-[44%] border border-white/13 bg-menu p-1.75 text-[#e4e4e8] xs:left-[8%] xs:w-[43%]`}
       >
         <span className={menuItem}>
           Reply <Icon name="back" />
@@ -318,7 +318,7 @@ export function MessageMenu({
         </span>
       </div>
       <button
-        className={`${menuSurface} group border-menu xs:bottom-12.5 xs:left-[51%] xs:w-[42%] bottom-[43px] left-[48%] flex w-[49%] items-center gap-[2.4cqw] border-6 bg-[#5663e9] px-[2.7cqw] py-2.25 text-white hover:bg-[#4352d0]`}
+        className={`${menuSurface} group bottom-[43px] left-[48%] flex w-[49%] items-center gap-[2.4cqw] border-6 border-menu bg-[#5663e9] px-[2.7cqw] py-2.25 text-white hover:bg-[#4352d0] xs:bottom-12.5 xs:left-[51%] xs:w-[42%]`}
         onClick={onSave}
         type="button"
       >

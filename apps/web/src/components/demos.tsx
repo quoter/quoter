@@ -173,7 +173,7 @@ export function SaveDemo() {
     <Feature
       action={
         <button
-          className="action-link mt-2.5 max-md:flex-row-reverse md:mt-4.5"
+          className="mt-2.5 action-link max-md:flex-row-reverse md:mt-4.5"
           onClick={() => setSaved(!saved)}
           ref={toggle}
           type="button"
@@ -200,7 +200,7 @@ export function SaveDemo() {
       }
     >
       Right-click a message, then select{" "}
-      <strong className="text-ink whitespace-nowrap">Apps → Quote This</strong>.
+      <strong className="whitespace-nowrap text-ink">Apps → Quote This</strong>.
       Quoter saves the text, who said it, and a link back to the conversation.
     </Feature>
   );
@@ -232,7 +232,7 @@ export function RecallDemo() {
     <Feature
       action={
         <button
-          className="action-link mt-2.5 md:mt-4.5"
+          className="mt-2.5 action-link md:mt-4.5"
           onClick={shuffle}
           type="button"
         >
@@ -246,7 +246,7 @@ export function RecallDemo() {
             <>
               <OriginalMessage quote={quote} />
               <button
-                className="text-chat-link mt-5.75 ml-10.5 flex items-center gap-2 text-[15px] hover:underline lg:ml-14"
+                className="mt-5.75 ml-10.5 flex items-center gap-2 text-[15px] text-chat-link hover:underline lg:ml-14"
                 onClick={toggleOriginal}
                 ref={focusReplacement}
                 type="button"
@@ -284,7 +284,7 @@ export function PosterDemo() {
     <Feature
       action={
         <button
-          className="action-link mt-2.5 md:mt-4.5"
+          className="mt-2.5 action-link md:mt-4.5"
           onClick={() => setIndex((index + 1) % samples.length)}
           type="button"
         >
