@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Figtree, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "./globals.css";
 
-const figtree = localFont({
-  src: "./fonts/figtree.woff2",
+const figtree = Figtree({
+  subsets: ["latin"],
   variable: "--font-figtree",
-  weight: "300 900",
 });
-const nunito = localFont({
-  src: "./fonts/nunito.woff2",
+const nunito = Nunito({
+  subsets: ["latin"],
   variable: "--font-nunito",
-  weight: "200 1000",
 });
 
 const title = "Quoter — The Quote Book for Discord";
