@@ -15,13 +15,12 @@ const config: NextConfig = {
       twitter,
       x: twitter,
     };
-    return Promise.resolve(
-      Object.entries(shortcuts).map(([name, destination]) => ({
-        destination,
-        permanent: true,
-        source: `/${name}`,
-      }))
-    );
+
+    return Object.entries(shortcuts).map(([name, destination]) => ({
+      destination,
+      permanent: true,
+      source: `/${name}`,
+    }));
   },
 };
 
