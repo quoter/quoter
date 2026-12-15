@@ -73,7 +73,7 @@ function Extras() {
       <Extra icon="code" title="Free &amp; open source">
         Explore Quoter’s source code on <a href={github}>GitHub</a> or{" "}
         <a href={`${github}/blob/HEAD/docs/self-hosting.md`}>
-          host your own copy
+          self-host your own copy
         </a>
         .
       </Extra>
