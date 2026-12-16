@@ -2,7 +2,7 @@
 	<h1>
 		<a href="https://quoter.cc">
 			<sub>
-				<img src="./brand/quoter-mark.svg" alt="" height="38" />
+				<img src="./brand/quoter-mark.svg" alt="" height="28" />
 			</sub>
 			Quoter
 		</a>
