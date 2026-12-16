@@ -5,9 +5,6 @@
   "editor.formatOnSave": true,
   "emmet.showExpandedAbbreviation": "never",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
-  "[astro]": {
-    "editor.defaultFormatter": "astro-build.astro-vscode"
-  },
   "[css]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },

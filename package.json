@@ -27,10 +27,12 @@
     "typecheck": "bun run --cwd apps/bot typecheck",
     "test": "bun run --cwd apps/bot test",
     "build": "bun run --cwd apps/bot build",
-    "check": "bun run --parallel lint typecheck test build",
+    "check": "bun run --parallel lint typecheck test build build:web",
     "lint": "ultracite check",
     "lint:fix": "ultracite fix",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "build:web": "bun run --cwd apps/web build",
+    "dev:web": "bun run --cwd apps/web dev"
   },
   "devDependencies": {
     "bun-types": "catalog:",

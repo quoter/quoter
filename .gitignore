@@ -19,5 +19,7 @@ npm-debug.log*
 *.sqlite-shm
 *.sqlite-wal
 
-# Astro
-.astro/
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
