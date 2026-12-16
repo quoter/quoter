@@ -165,7 +165,7 @@ export default function Home() {
                   quote book.
                 </em>
               </h1>
-              <p className="mx-auto mt-5.25 mb-5.75 max-w-96.25 text-[1.0625rem] leading-[1.46] text-[#243f64] sm:text-lg/[1.46] md:mx-0 md:my-7.75 md:max-w-107.5 lg:text-[1.3125rem]">
+              <p className="mx-auto mt-7.25 mb-5.75 max-w-96.25 text-[1.0625rem] leading-[1.46] text-[#243f64] sm:text-lg/[1.46] md:mx-0 md:my-7.75 md:max-w-107.5 lg:text-[1.3125rem]">
                 Quoter is a Discord bot for saving and sharing your friends’
                 funniest messages.
               </p>
