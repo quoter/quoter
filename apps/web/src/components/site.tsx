@@ -87,7 +87,18 @@ export function Footer({ docs = false }: { docs?: boolean }) {
     <footer
       className={`mx-auto flex w-9/10 max-w-260 flex-col items-center justify-between gap-5.5 pt-6 pb-8.75 sm:flex-row sm:pt-5.5 sm:pb-11.5 ${docs ? "border-t-2 border-divider" : ""}`}
     >
-      <Wordmark compact />
+      <div className="flex flex-col items-center gap-1.75 sm:items-start sm:gap-2.25">
+        <Wordmark compact />
+        <span className="text-sm/[1.45] text-[#536888] sm:text-[0.9375rem]">
+          Made by{" "}
+          <a
+            className="font-bold text-link underline-offset-4 hover:underline"
+            href="https://nickoates.com"
+          >
+            Nick Oates
+          </a>
+        </span>
+      </div>
       <nav
         aria-label="Footer"
         className="flex items-center gap-5 text-[0.9375rem] font-[650] sm:gap-4 sm:text-sm/[1.45] md:gap-[clamp(18px,3vw,34px)] md:text-base/[1.45]"
