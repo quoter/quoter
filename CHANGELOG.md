@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.1.1
+
+### Fixes
+
+- Redesign Quoter’s website with interactive Discord examples for saving, finding, and sharing quotes.
+
 ## 6.1.0
 
 ### Features
