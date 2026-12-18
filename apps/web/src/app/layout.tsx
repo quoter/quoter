@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Figtree, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
@@ -27,7 +28,10 @@ export const viewport: Viewport = { themeColor: "#92c9ff" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html className={`${figtree.variable} ${nunito.variable}`} lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
