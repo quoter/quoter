@@ -22,6 +22,7 @@ export const SearchCommand = defineSlashCommand({
       o
         .setName("term")
         .setDescription("The query to search for")
+        .setMaxLength(100)
         .setRequired(true)
     )
     .setContexts(InteractionContextType.Guild),
