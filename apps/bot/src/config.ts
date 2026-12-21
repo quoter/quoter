@@ -3,6 +3,7 @@ import { z } from "zod";
 import quoterPackage from "../package.json";
 
 export const DEFAULT_MAX_GUILD_QUOTES = 2500;
+export const MAX_AUTHOR_LENGTH = 100;
 
 // bun replaces this with the actual commit hash when building
 declare const BUILD_SHA: string | undefined;

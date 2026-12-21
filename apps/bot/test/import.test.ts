@@ -33,3 +33,14 @@ test("/import accepts files from /export", () => {
     },
   ]);
 });
+
+test("/import limits authors to 100 characters", () => {
+  const schema = createImportSchema(250);
+
+  expect(
+    schema.safeParse([{ author: "a".repeat(100), text: "quote" }]).success
+  ).toBeTrue();
+  expect(
+    schema.safeParse([{ author: "a".repeat(101), text: "quote" }]).success
+  ).toBeFalse();
+});

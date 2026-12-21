@@ -6,6 +6,7 @@ import {
   SlashCommandBuilder,
 } from "discord.js";
 
+import { MAX_AUTHOR_LENGTH } from "@/config";
 import { getQuote, updateQuote } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
 import { commandMention } from "@/lib/command-mentions";
@@ -30,7 +31,10 @@ export const EditOwnQuoteCommand = defineSlashCommand({
         .setRequired(true)
     )
     .addStringOption((o) =>
-      o.setName("author").setDescription("The updated author of the quote")
+      o
+        .setName("author")
+        .setDescription("The updated author of the quote")
+        .setMaxLength(MAX_AUTHOR_LENGTH)
     )
     .setContexts(InteractionContextType.Guild),
   async execute(interaction) {
