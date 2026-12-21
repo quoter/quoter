@@ -24,7 +24,7 @@ export function cleanString(string: string, replaceNewlines = true): string {
  * Resolves a mention to a user tag.
  * @param mention - The mention to parse.
  * @param client - Discord.js client, used to fetch users.
- * @returns A promise that resolves to the user's tag (if the ID was valid), or a shortened version of the original string.
+ * @returns A promise that resolves to the user's tag (if the ID was valid), or the original string.
  */
 export async function mentionParse(mention: string, client: Client) {
   let cleanedMention = mention.trim();
@@ -44,7 +44,7 @@ export async function mentionParse(mention: string, client: Client) {
     const result = await client.users.fetch(cleanedMention);
     return result.tag;
   } catch {
-    return mention.slice(0, 32);
+    return mention;
   }
 }
 

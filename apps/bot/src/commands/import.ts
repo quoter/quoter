@@ -6,6 +6,7 @@ import {
 } from "discord.js";
 import { z } from "zod";
 
+import { MAX_AUTHOR_LENGTH } from "@/config";
 import { GuildQuoteLimitError, importQuotes } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
 import { getGuildId, getGuildLimits } from "@/lib/guild";
@@ -13,7 +14,7 @@ import { getGuildId, getGuildLimits } from "@/lib/guild";
 export function createImportSchema(maxQuoteLength: number) {
   return z
     .object({
-      author: z.string().trim().nullish(),
+      author: z.string().trim().max(MAX_AUTHOR_LENGTH).nullish(),
       createdTimestamp: z.int().nonnegative().optional(),
       editedTimestamp: z.int().nonnegative().optional(),
       text: z.string().min(1).max(maxQuoteLength).trim(),

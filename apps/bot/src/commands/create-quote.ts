@@ -6,6 +6,7 @@ import {
   SlashCommandBuilder,
 } from "discord.js";
 
+import { MAX_AUTHOR_LENGTH } from "@/config";
 import type { Quote } from "@/db";
 import { createQuote, GuildQuoteLimitError } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
@@ -25,7 +26,10 @@ export const CreateQuoteCommand = defineSlashCommand({
         .setRequired(true)
     )
     .addStringOption((o) =>
-      o.setName("author").setDescription("The author of the quote")
+      o
+        .setName("author")
+        .setDescription("The author of the quote")
+        .setMaxLength(MAX_AUTHOR_LENGTH)
     )
     .setContexts(InteractionContextType.Guild),
   async execute(interaction) {
