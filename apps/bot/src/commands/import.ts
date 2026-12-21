@@ -17,7 +17,7 @@ export function createImportSchema(maxQuoteLength: number) {
       author: z.string().trim().max(MAX_AUTHOR_LENGTH).nullish(),
       createdTimestamp: z.int().nonnegative().optional(),
       editedTimestamp: z.int().nonnegative().optional(),
-      text: z.string().min(1).max(maxQuoteLength).trim(),
+      text: z.string().trim().min(1).max(maxQuoteLength),
     })
     .array()
     .nonempty();
