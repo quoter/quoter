@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <>
       <h1>Quoter Privacy Policy</h1>
       <p>
-        <strong>Last updated on November 7th, 2026.</strong>
+        <strong>Last updated on December 21st, 2026.</strong>
       </p>
       <p>
         This document explains what data is collected, how it’s used, and how
@@ -40,9 +40,17 @@ export default function PrivacyPage() {
       </ul>
       <h2 id="data-usage">Data usage</h2>
       <p>
-        Quoter only uses data to provide its own functionality: saving and
-        displaying quotes. We never use or collect data for marketing and/or
-        analytics, and we don’t sell it either.
+        We use the data collected by the Discord bot only to run Quoter. We
+        don’t use that data for analytics. We never sell data or use it for
+        marketing.
+      </p>
+      <p>
+        Our website uses{" "}
+        <a href="https://vercel.com/docs/analytics/privacy-policy">
+          Vercel Web Analytics
+        </a>{" "}
+        to see how often people visit each page. It counts visitors without
+        using third-party cookies.
       </p>
       <h2 id="data-deletion">Data deletion</h2>
       <p>
