@@ -36,7 +36,7 @@ export async function mentionParse(mention: string, client: Client) {
 
   // Remove deprecated nickname prefix
   // https://discord.com/developers/docs/reference#message-formatting-formats
-  if (mention.startsWith("!")) {
+  if (cleanedMention.startsWith("!")) {
     cleanedMention = cleanedMention.slice(1);
   }
 

@@ -1,6 +1,13 @@
 import { describe, expect, test } from "bun:test";
 
-import { cleanString, quoteNotFoundMessage, trimQuotes } from "@/lib/utils";
+import type { Client } from "discord.js";
+
+import {
+  cleanString,
+  mentionParse,
+  quoteNotFoundMessage,
+  trimQuotes,
+} from "@/lib/utils";
 
 describe("cleanString", () => {
   test("escapes Markdown links and replaces newlines", () => {
@@ -9,6 +16,27 @@ describe("cleanString", () => {
 
   test("preserves newlines when requested", () => {
     expect(cleanString("one\ntwo", false)).toBe("one\ntwo");
+  });
+});
+
+describe("mentionParse", () => {
+  const client = {
+    users: {
+      fetch: (id: string) =>
+        id === "123"
+          ? Promise.resolve({ tag: "nick" })
+          : Promise.reject(new Error("Unknown User")),
+    },
+  } as unknown as Client;
+
+  test.each(["<@123>", "<@!123>", "123"])("resolves %s", async (mention) => {
+    expect(await mentionParse(mention, client)).toBe("nick");
+  });
+
+  test("keeps names that aren't mentions", async () => {
+    expect(await mentionParse("Albert Einstein", client)).toBe(
+      "Albert Einstein"
+    );
   });
 });
 
