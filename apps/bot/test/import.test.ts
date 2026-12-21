@@ -13,6 +13,14 @@ import {
 beforeEach(() => initializeDatabase());
 afterEach(() => closeDatabase());
 
+test("/import checks text length after trimming whitespace", () => {
+  const schema = createImportSchema(5);
+
+  expect(schema.safeParse([{ text: "   " }]).success).toBeFalse();
+  expect(schema.safeParse([{ text: "  quote  " }]).success).toBeTrue();
+  expect(schema.safeParse([{ text: "quotes" }]).success).toBeFalse();
+});
+
 test("/import accepts files from /export", () => {
   createQuote("guild", { createdAt: 1000, text: "unedited" }, 100);
   createQuote("guild", { author: "Nick", createdAt: 1000, text: "old" }, 100);
