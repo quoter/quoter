@@ -22,6 +22,8 @@ export const SearchCommand = defineSlashCommand({
       o
         .setName("term")
         .setDescription("The query to search for")
+        // fuzzy search blocks the main thread, and gets slower with longer terms
+        .setMaxLength(100)
         .setRequired(true)
     )
     .setContexts(InteractionContextType.Guild),
