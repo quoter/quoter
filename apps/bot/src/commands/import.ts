@@ -72,6 +72,10 @@ export const ImportCommand = defineSlashCommand({
       return;
     }
 
+    // downloading the file can take longer than the 3 seconds Discord gives us to
+    // reply
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+
     const resp = await fetch(attachment.url, {
       signal: AbortSignal.timeout(10_000),
     });
@@ -84,10 +88,9 @@ export const ImportCommand = defineSlashCommand({
     const parsed = createImportSchema(limits.maxQuoteLength).safeParse(json);
 
     if (!parsed.success) {
-      await interaction.reply({
+      await interaction.editReply({
         content:
           "❌ **|** That file is not a valid quote book. Visit [quoter.cc/format](https://quoter.cc/format) for more information.",
-        flags: MessageFlags.Ephemeral,
       });
       return;
     }
@@ -105,18 +108,16 @@ export const ImportCommand = defineSlashCommand({
       );
     } catch (error) {
       if (error instanceof GuildQuoteLimitError) {
-        await interaction.reply({
+        await interaction.editReply({
           content: `❌ **|** That file contains too many quotes. You can only have ${error.limit} quotes in this server.`,
-          flags: MessageFlags.Ephemeral,
         });
         return;
       }
       throw error;
     }
 
-    await interaction.reply({
+    await interaction.editReply({
       content: `✅ **|** Imported **${parsed.data.length}** quotes.`,
-      flags: MessageFlags.Ephemeral,
     });
   },
 });
