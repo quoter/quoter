@@ -24,6 +24,18 @@ export function createImportSchema(maxQuoteLength: number) {
     .nonempty();
 }
 
+/** Parses a response as JSON, or returns undefined if it's malformed. */
+export async function readJson(response: Response): Promise<unknown> {
+  try {
+    return await response.json();
+  } catch (error) {
+    // let download failures, like timeouts, through
+    if (!(error instanceof SyntaxError)) {
+      throw error;
+    }
+  }
+}
+
 export const ImportCommand = defineSlashCommand({
   cooldown: 60,
   data: new SlashCommandBuilder()
@@ -66,7 +78,7 @@ export const ImportCommand = defineSlashCommand({
     if (!resp.ok) {
       throw new Error(`Import download failed: ${resp.status}`);
     }
-    const json = await resp.json();
+    const json = await readJson(resp);
     const guildId = getGuildId(interaction);
     const limits = getGuildLimits(guildId);
     const parsed = createImportSchema(limits.maxQuoteLength).safeParse(json);
