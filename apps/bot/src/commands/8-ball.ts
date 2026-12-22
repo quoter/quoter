@@ -22,6 +22,7 @@ export const EightBallCommand = defineSlashCommand({
       o
         .setName("question")
         .setDescription("The question to ask the magic 8-ball")
+        .setMaxLength(250)
         .setRequired(true)
     )
     .setContexts(InteractionContextType.Guild),
