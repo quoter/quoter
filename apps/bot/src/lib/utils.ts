@@ -49,13 +49,15 @@ export async function mentionParse(mention: string, client: Client) {
 }
 
 /**
- * Removes double quotes from the start and end of a string if both are present
+ * Removes double quotes from the start and end of a string if both are present,
+ * unless that would leave it blank
  * @param string Text to trim
  * @returns The trimmed string
  */
 export function trimQuotes(string: string) {
   if (string.startsWith('"') && string.endsWith('"')) {
-    return string.slice(1, -1);
+    const trimmed = string.slice(1, -1);
+    return trimmed.trim() ? trimmed : string;
   }
 
   return string;
