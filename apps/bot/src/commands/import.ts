@@ -12,11 +12,12 @@ import { defineSlashCommand } from "@/lib/command";
 import { getGuildId, getGuildLimits } from "@/lib/guild";
 
 export function createImportSchema(maxQuoteLength: number) {
+  const now = Date.now();
   return z
     .object({
       author: z.string().trim().max(MAX_AUTHOR_LENGTH).nullish(),
-      createdTimestamp: z.int().nonnegative().optional(),
-      editedTimestamp: z.int().nonnegative().optional(),
+      createdTimestamp: z.int().nonnegative().max(now).optional(),
+      editedTimestamp: z.int().nonnegative().max(now).optional(),
       text: z.string().trim().min(1).max(maxQuoteLength),
     })
     .array()
