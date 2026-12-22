@@ -11,6 +11,18 @@ import { GuildQuoteLimitError, importQuotes } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
 import { getGuildId, getGuildLimits } from "@/lib/guild";
 
+/** Parses a JSON string, so that malformed JSON is a validation error. */
+export const jsonStringSchema = z
+  .string()
+  .transform((string, context): unknown => {
+    try {
+      return JSON.parse(string);
+    } catch {
+      context.addIssue("Malformed JSON");
+      return z.NEVER;
+    }
+  });
+
 export function createImportSchema(maxQuoteLength: number) {
   return z
     .object({
@@ -21,18 +33,6 @@ export function createImportSchema(maxQuoteLength: number) {
     })
     .array()
     .nonempty();
-}
-
-/** Parses a response as JSON, or returns undefined if it's malformed. */
-export async function readJson(response: Response): Promise<unknown> {
-  try {
-    return await response.json();
-  } catch (error) {
-    // let download failures, like timeouts, through
-    if (!(error instanceof SyntaxError)) {
-      throw error;
-    }
-  }
 }
 
 export const ImportCommand = defineSlashCommand({
@@ -77,10 +77,12 @@ export const ImportCommand = defineSlashCommand({
     if (!resp.ok) {
       throw new Error(`Import download failed: ${resp.status}`);
     }
-    const json = await readJson(resp);
+    const json = await resp.text();
     const guildId = getGuildId(interaction);
     const limits = getGuildLimits(guildId);
-    const parsed = createImportSchema(limits.maxQuoteLength).safeParse(json);
+    const parsed = jsonStringSchema
+      .pipe(createImportSchema(limits.maxQuoteLength))
+      .safeParse(json);
 
     if (!parsed.success) {
       await interaction.reply({

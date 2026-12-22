@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 
 import { serializeQuotes } from "@/commands/export";
-import { createImportSchema, readJson } from "@/commands/import";
+import { createImportSchema, jsonStringSchema } from "@/commands/import";
 import {
   closeDatabase,
   createQuote,
@@ -53,21 +53,12 @@ test("/import limits authors to 100 characters", () => {
   ).toBeFalse();
 });
 
-test.each(["{not json", ""])(
-  "/import treats malformed JSON as an invalid file: %p",
-  async (body) => {
-    const json = await readJson(new Response(body));
+test("/import parses JSON, and rejects it if it's malformed", () => {
+  const schema = jsonStringSchema.pipe(createImportSchema(250));
 
-    expect(createImportSchema(250).safeParse(json).success).toBeFalse();
-  }
-);
-
-test("/import doesn't treat a failed download as an invalid file", async () => {
-  const body = new ReadableStream({
-    pull(controller) {
-      controller.error(new DOMException("Timed out", "TimeoutError"));
-    },
-  });
-
-  await expect(readJson(new Response(body))).rejects.toThrow("Timed out");
+  expect(schema.safeParse('[{ "text": "quote" }]').data).toEqual([
+    { text: "quote" },
+  ]);
+  expect(schema.safeParse("{not json").success).toBeFalse();
+  expect(schema.safeParse("").success).toBeFalse();
 });
