@@ -21,6 +21,21 @@ test("/import checks text length after trimming whitespace", () => {
   expect(schema.safeParse([{ text: "quotes" }]).success).toBeFalse();
 });
 
+test.each(["createdTimestamp", "editedTimestamp"])(
+  "/import rejects %s after the year 9999",
+  (property) => {
+    const schema = createImportSchema(250);
+    const latest = Date.parse("9999-12-31T23:59:59.999Z");
+
+    expect(
+      schema.safeParse([{ [property]: latest, text: "quote" }]).success
+    ).toBeTrue();
+    expect(
+      schema.safeParse([{ [property]: latest + 1, text: "quote" }]).success
+    ).toBeFalse();
+  }
+);
+
 test("/import accepts files from /export", () => {
   createQuote("guild", { createdAt: 1000, text: "unedited" }, 100);
   createQuote("guild", { author: "Nick", createdAt: 1000, text: "old" }, 100);
