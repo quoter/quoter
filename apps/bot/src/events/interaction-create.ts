@@ -38,7 +38,8 @@ export function takeCooldown(
   }
 
   timestamps.set(userId, now);
-  setTimeout(() => timestamps.delete(userId), cooldownAmount);
+  // unref so active cooldowns don't delay shutdown
+  setTimeout(() => timestamps.delete(userId), cooldownAmount).unref();
   return 0;
 }
 
