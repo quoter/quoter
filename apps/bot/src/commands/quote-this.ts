@@ -54,7 +54,7 @@ export const QuoteThisCommand = defineMessageContextMenuCommand({
         guildId,
         {
           author,
-          originalChannelId: message.channel.id,
+          originalChannelId: message.channelId,
           originalMessageId: message.id,
           quoterId: interaction.user.id,
           text,
