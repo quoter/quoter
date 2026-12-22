@@ -11,16 +11,13 @@ import { GuildQuoteLimitError, importQuotes } from "@/db";
 import { defineSlashCommand } from "@/lib/command";
 import { getGuildId, getGuildLimits } from "@/lib/guild";
 
-// the last millisecond of the year 9999. later dates need a longer format in
-// embed timestamps, and dates too large for JavaScript throw when formatted
-const maxTimestamp = Date.UTC(10_000, 0) - 1;
-
 export function createImportSchema(maxQuoteLength: number) {
+  const now = Date.now();
   return z
     .object({
       author: z.string().trim().max(MAX_AUTHOR_LENGTH).nullish(),
-      createdTimestamp: z.int().nonnegative().max(maxTimestamp).optional(),
-      editedTimestamp: z.int().nonnegative().max(maxTimestamp).optional(),
+      createdTimestamp: z.int().nonnegative().max(now).optional(),
+      editedTimestamp: z.int().nonnegative().max(now).optional(),
       text: z.string().trim().min(1).max(maxQuoteLength),
     })
     .array()

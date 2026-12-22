@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from "bun:test";
+import { afterEach, beforeEach, expect, setSystemTime, test } from "bun:test";
 
 import { serializeQuotes } from "@/commands/export";
 import { createImportSchema } from "@/commands/import";
@@ -11,7 +11,10 @@ import {
 } from "@/db";
 
 beforeEach(() => initializeDatabase());
-afterEach(() => closeDatabase());
+afterEach(() => {
+  setSystemTime();
+  closeDatabase();
+});
 
 test("/import checks text length after trimming whitespace", () => {
   const schema = createImportSchema(5);
@@ -22,16 +25,17 @@ test("/import checks text length after trimming whitespace", () => {
 });
 
 test.each(["createdTimestamp", "editedTimestamp"])(
-  "/import rejects %s after the year 9999",
+  "/import rejects a %s in the future",
   (property) => {
+    const now = Date.now();
+    setSystemTime(now);
     const schema = createImportSchema(250);
-    const latest = Date.parse("9999-12-31T23:59:59.999Z");
 
     expect(
-      schema.safeParse([{ [property]: latest, text: "quote" }]).success
+      schema.safeParse([{ [property]: now, text: "quote" }]).success
     ).toBeTrue();
     expect(
-      schema.safeParse([{ [property]: latest + 1, text: "quote" }]).success
+      schema.safeParse([{ [property]: now + 1, text: "quote" }]).success
     ).toBeFalse();
   }
 );
