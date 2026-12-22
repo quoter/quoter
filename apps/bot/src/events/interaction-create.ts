@@ -18,8 +18,8 @@ type CommandInteraction =
 
 const cooldowns = new Collection<string, Collection<string, number>>();
 
-/** Returns the seconds left on the user's cooldown, or 0 if they can proceed. */
-function takeCooldown(
+/** Returns the milliseconds left on the user's cooldown, or 0 if they can proceed. */
+export function takeCooldown(
   commandName: string,
   userId: string,
   cooldownSeconds: number
@@ -34,7 +34,7 @@ function takeCooldown(
   const cooldownAmount = cooldownSeconds * 1000;
   const lastUsedAt = timestamps.get(userId);
   if (lastUsedAt && now < lastUsedAt + cooldownAmount) {
-    return Math.round((lastUsedAt + cooldownAmount - now) / 1000);
+    return lastUsedAt + cooldownAmount - now;
   }
 
   timestamps.set(userId, now);
@@ -58,7 +58,7 @@ async function handleCommand(interaction: CommandInteraction): Promise<void> {
     const timeLeft = takeCooldown(commandName, user.id, command.cooldown);
     if (timeLeft > 0) {
       await interaction.reply({
-        content: `🛑 **|** That command is on cooldown! Wait ${timeLeft} second(s) before using it again.`,
+        content: `🛑 **|** That command is on cooldown! Wait ${Math.ceil(timeLeft / 1000)} second(s) before using it again.`,
         flags: MessageFlags.Ephemeral,
       });
       return;

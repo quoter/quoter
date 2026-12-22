@@ -1,12 +1,22 @@
-import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
+import {
+  afterEach,
+  beforeEach,
+  expect,
+  setSystemTime,
+  spyOn,
+  test,
+} from "bun:test";
 
 import type { Interaction } from "discord.js";
 
 import { closeDatabase, initializeDatabase } from "@/db";
-import { interactionCreate } from "@/events/interaction-create";
+import { interactionCreate, takeCooldown } from "@/events/interaction-create";
 
 beforeEach(() => initializeDatabase());
-afterEach(() => closeDatabase());
+afterEach(() => {
+  setSystemTime();
+  closeDatabase();
+});
 
 test("reports errors thrown while handling a button", async () => {
   const replies: unknown[] = [];
@@ -35,4 +45,16 @@ test("reports errors thrown while handling a button", async () => {
   });
   expect(errorLog).toHaveBeenCalled();
   errorLog.mockRestore();
+});
+
+test("cooldowns last until they fully expire", () => {
+  const start = Date.now();
+  setSystemTime(start);
+  expect(takeCooldown("cooldown-test", "1", 2)).toBe(0);
+
+  setSystemTime(start + 1999);
+  expect(takeCooldown("cooldown-test", "1", 2)).toBe(1);
+
+  setSystemTime(start + 2000);
+  expect(takeCooldown("cooldown-test", "1", 2)).toBe(0);
 });
