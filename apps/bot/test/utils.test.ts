@@ -48,6 +48,10 @@ describe("trimQuotes", () => {
   test("preserves unmatched quotes", () => {
     expect(trimQuotes('"a quote')).toBe('"a quote');
   });
+
+  test.each(['"', '""', '" "'])("doesn't make %s blank", (string) => {
+    expect(trimQuotes(string)).toBe(string);
+  });
 });
 
 describe("quoteNotFoundMessage", () => {
