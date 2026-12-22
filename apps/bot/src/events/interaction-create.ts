@@ -19,7 +19,7 @@ type CommandInteraction =
 const cooldowns = new Collection<string, Collection<string, number>>();
 
 /** Returns the seconds left on the user's cooldown, or 0 if they can proceed. */
-function takeCooldown(
+export function takeCooldown(
   commandName: string,
   userId: string,
   cooldownSeconds: number
@@ -34,7 +34,7 @@ function takeCooldown(
   const cooldownAmount = cooldownSeconds * 1000;
   const lastUsedAt = timestamps.get(userId);
   if (lastUsedAt && now < lastUsedAt + cooldownAmount) {
-    return Math.round((lastUsedAt + cooldownAmount - now) / 1000);
+    return Math.ceil((lastUsedAt + cooldownAmount - now) / 1000);
   }
 
   timestamps.set(userId, now);
