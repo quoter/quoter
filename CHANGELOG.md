@@ -1,5 +1,22 @@
 # Changelog
 
+## 6.1.1
+
+### Fixes
+
+- Limit `/8-ball` questions to 250 characters. Very long questions failed with an unexpected error.
+- Quote authors can now be up to 100 characters, instead of being cut off at 32. `/import` rejects files with longer authors.
+- Fix command cooldowns ending up to half a second early.
+- Fix creating and editing quotes failing with an unexpected error when the text is only quotation marks.
+- Fix `/import` failing with an unexpected error, instead of explaining that the file is invalid, when a quote only contains whitespace.
+- Fix `/import` failing with an unexpected error, instead of explaining that the file is invalid, when a file contains malformed JSON.
+- Fix `/import` appearing to fail, even though the quotes were imported, when downloading the file took more than a few seconds.
+- `/import` rejects files with dates in the future. Some of these dates made `/quote` and `/8-ball` fail when they picked those quotes.
+- Limit `/search` terms to 100 characters, so that long searches can't slow Quoter down.
+- Fix authors mentioned with the older `<@!id>` format being saved as the raw mention instead of their username.
+- Fix “Quote This” failing with an unexpected error when Quoter doesn’t have information about the message’s channel.
+- Fix Quoter taking up to a minute to shut down or restart after commands with cooldowns were used.
+
 ## 6.1.0
 
 ### Features
