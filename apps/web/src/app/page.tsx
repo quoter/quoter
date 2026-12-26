@@ -150,6 +150,11 @@ function Questions() {
 export default function Home() {
   return (
     <>
+      <link
+        href={`${siteUrl}/discord-embed.json`}
+        rel="discord:component-embed"
+        type="application/json"
+      />
       <script type="application/ld+json">
         {JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
       </script>
