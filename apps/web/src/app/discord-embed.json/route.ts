@@ -34,7 +34,7 @@ const embed = {
         },
         components: [
           {
-            content: `## [Quoter](${siteUrl})\nYour server’s quote book. Save your friends’ funniest messages, then give them the posters they deserve.`,
+            content: `## [Quoter](${siteUrl})\nA Discord bot for saving and sharing your friends’ funniest messages. Look up an old favorite, get a random one, or turn it into a poster.`,
             type: types.text,
           },
         ],
